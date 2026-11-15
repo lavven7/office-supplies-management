@@ -195,7 +195,7 @@ public class ItemRequestService {
      * @param quantity    요청 수량
      */
     @Transactional
-    public void createRequest(Long requesterId, Long itemId, Integer quantity) {
+    public ItemRequest createRequest(Long requesterId, Long itemId, Integer quantity) {
 
         // ① 요청자 조회
         User requester = userRepository.findById(requesterId)
@@ -234,7 +234,7 @@ public class ItemRequestService {
         // ⑥ 저장
         // cascade = ALL 이므로 ItemRequest 저장 시 ItemRequestDetail 도 함께 INSERT
         // ItemRequestDetailRepository.save() 별도 호출 불필요
-        itemRequestRepository.save(itemRequest);
+        return itemRequestRepository.save(itemRequest);
     }
 
     public List<ItemRequest> findAccessibleRequests(User currentUser) {

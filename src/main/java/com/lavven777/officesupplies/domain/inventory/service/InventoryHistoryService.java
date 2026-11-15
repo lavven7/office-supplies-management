@@ -21,4 +21,14 @@ public class InventoryHistoryService {
         return inventoryHistoryRepository
                 .findByItemOrderByCreatedAtDesc(item);
     }
+
+    public record HistoryResponse(Long id, String historyType, Integer quantity,
+                                  Integer beforeStock, Integer afterStock, Long createdById,
+                                  java.time.LocalDateTime createdAt) {}
+
+    public List<HistoryResponse> findResponsesByItem(Item item) {
+        return findByItem(item).stream().map(history -> new HistoryResponse(history.getId(),
+                history.getHistoryType().name(), history.getQuantity(), history.getBeforeStock(),
+                history.getAfterStock(), history.getCreatedBy().getId(), history.getCreatedAt())).toList();
+    }
 }
