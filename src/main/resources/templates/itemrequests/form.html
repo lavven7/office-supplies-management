@@ -20,7 +20,7 @@
            th:name="${_csrf.parameterName}"
            th:value="${_csrf.token}">
 
-    <div>
+    <div class="form-field">
         <label class="form-label fw-semibold" for="itemId">비품 선택</label>
         <select class="form-select" id="itemId" name="itemId" required>
             <option value="">-- 비품을 선택하세요 --</option>
@@ -31,7 +31,7 @@
         </select>
     </div>
 
-    <div>
+    <div class="form-field">
         <label class="form-label fw-semibold" for="quantity">수량</label>
         <input class="form-control" type="number"
                id="quantity"

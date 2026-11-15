@@ -15,7 +15,8 @@
 <p class="page-description">비품 요청 내역과 처리 상태를 확인하세요.</p>
 <div class="page-content">
 
-<div>
+<div class="page-toolbar">
+<div class="account-summary">
     <span>로그인 사용자: </span>
     <span sec:authentication="principal.user.name"></span>
     <span> / </span>
@@ -29,11 +30,12 @@
     <input type="hidden"
            th:name="${_csrf.parameterName}"
            th:value="${_csrf.token}">
-    <button class="btn btn-primary" type="submit">로그아웃</button>
+    <button class="btn btn-outline-secondary" type="submit">로그아웃</button>
 </form>
+</div>
 
-<p>
-    <a class="btn btn-outline-secondary" th:href="@{/requests/new}">비품 요청 작성</a>
+<p class="page-toolbar">
+    <a class="btn btn-primary" th:href="@{/requests/new}">비품 요청 작성</a>
 
     <a class="btn btn-outline-secondary" th:href="@{/items}">비품 목록 보기</a>
 </p>
@@ -49,7 +51,7 @@
     </thead>
     <tbody>
     <tr th:if="${#lists.isEmpty(requests)}">
-        <td colspan="4">요청 내역이 없습니다.</td>
+        <td colspan="4" class="text-center text-secondary py-4">요청 내역이 없습니다.</td>
     </tr>
     <tr th:each="request : ${requests}">
         <td>
@@ -58,7 +60,7 @@
             </a>
         </td>
         <td th:text="${request.requester.name}">홍길동</td>
-        <td th:text="${request.status.displayName}">요청 대기</td>
+        <td><span class="status-badge" th:classappend="${'status-' + #strings.toLowerCase(request.status.name())}" th:text="${request.status.displayName}">요청 대기</span></td>
         <td th:text="${#temporals.format(request.createdAt, 'yyyy-MM-dd')}">2026-07-06</td>
     </tr>
     </tbody>

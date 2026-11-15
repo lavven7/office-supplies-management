@@ -34,7 +34,7 @@
     <tr>
         <th>상태</th>
 
-        <td th:text="${itemRequest.status.displayName}"></td>
+        <td><span class="status-badge" th:classappend="${'status-' + #strings.toLowerCase(itemRequest.status.name())}" th:text="${itemRequest.status.displayName}">요청 대기</span></td>
     </tr>
 
     <tr th:if="${itemRequest.rejectReason != null}">
@@ -58,21 +58,21 @@
     <thead class="table-light">
     <tr>
         <th>비품명</th>
-        <th>요청 수량</th>
-        <th>현재 재고</th>
+        <th class="numeric">요청 수량</th>
+        <th class="numeric">현재 재고</th>
     </tr>
     </thead>
     <tbody>
 
     <tr th:each="detail : ${itemRequest.details}">
         <td th:text="${detail.item.name}"></td>
-        <td th:text="${detail.quantity}"></td>
-        <td th:text="${detail.item.currentStock}"></td>
+        <td class="numeric" th:text="${detail.quantity}"></td>
+        <td class="numeric" th:text="${detail.item.currentStock}"></td>
     </tr>
     </tbody>
 </table></div>
 
-    <div th:if="${itemRequest.status.name() == 'REQUESTED'
+    <div class="approval-actions" th:if="${itemRequest.status.name() == 'REQUESTED'
              and itemRequest.requester.id != #authentication.principal.user.id}"
          sec:authorize="hasRole('ADMIN')">
 
@@ -84,7 +84,7 @@
     <form class="mt-4 pt-4 border-top" th:action="@{/requests/{id}/reject(id=${itemRequest.id})}" method="post">
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="rejectReason">반려 사유</label>
             <input class="form-control" type="text"
                    id="rejectReason"
@@ -117,7 +117,7 @@
         </form>
     </div>
 
-<p>
+<p class="page-links">
     <a class="btn btn-outline-secondary" th:href="@{/requests}">요청 목록으로</a>
 
     <a class="btn btn-outline-secondary" th:href="@{/items}">비품 목록으로</a>

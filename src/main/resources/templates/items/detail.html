@@ -38,27 +38,23 @@
     <tr>
         <th>단가</th>
 
-        <td th:text="${item.unitPrice != null ? item.unitPrice : '-'}"></td>
+        <td class="numeric" th:text="${item.unitPrice != null ? #numbers.formatDecimal(item.unitPrice, 1, 'COMMA', item.unitPrice.stripTrailingZeros().scale() > 0 ? 2 : 0, 'POINT') + '원' : '-'}"></td>
     </tr>
     <tr>
         <th>현재 재고</th>
-        <td th:text="${item.currentStock}"></td>
+        <td class="numeric" th:text="${item.currentStock}"></td>
     </tr>
     <tr>
         <th>최소 재고</th>
-        <td th:text="${item.minimumStock}"></td>
+        <td class="numeric" th:text="${item.minimumStock}"></td>
     </tr>
     <tr>
         <th>재고 상태</th>
-        <td th:text="${item.lowStock ? '⚠️ 재고 부족' : '정상'}">
-            정상
-        </td>
+        <td><span class="status-badge" th:classappend="${item.lowStock ? 'status-warning' : 'status-success'}" th:text="${item.lowStock ? '재고 부족' : '정상'}">정상</span></td>
     </tr>
     <tr>
         <th>활성 여부</th>
-        <td th:text="${item.active ? '활성' : '비활성'}">
-            활성
-        </td>
+        <td><span class="status-badge" th:classappend="${item.active ? 'status-success' : 'status-neutral'}" th:text="${item.active ? '활성' : '비활성'}">활성</span></td>
     </tr>
     <tr>
         <th>등록일</th>
@@ -81,9 +77,9 @@
     <tr>
         <th>일시</th>
         <th>유형</th>
-        <th>수량</th>
-        <th>변경 전</th>
-        <th>변경 후</th>
+        <th class="numeric">수량</th>
+        <th class="numeric">변경 전</th>
+        <th class="numeric">변경 후</th>
         <th>처리자</th>
     </tr>
     </thead>
@@ -93,17 +89,19 @@
         <td th:text="${#temporals.format(history.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
 
         <td th:text="${history.historyType.displayName}"></td>
-        <td th:text="${history.quantity}"></td>
-        <td th:text="${history.beforeStock}"></td>
-        <td th:text="${history.afterStock}"></td>
+        <td class="numeric" th:text="${history.quantity}"></td>
+        <td class="numeric" th:text="${history.beforeStock}"></td>
+        <td class="numeric" th:text="${history.afterStock}"></td>
 
         <td th:text="${history.createdBy.name}"></td>
     </tr>
     </tbody>
 </table></div>
 
-<div sec:authorize="hasRole('ADMIN')"
+<div class="actions" sec:authorize="hasRole('ADMIN')"
      th:if="${item.active}">
+
+    <a class="btn btn-primary" th:href="@{/items/{id}/inbound(id=${item.id})}">재고 입고</a>
 
     <form th:action="@{/items/{id}/deactivate(id=${item.id})}"
           method="post">
@@ -119,8 +117,8 @@
     </form>
 
 </div>
-<p sec:authorize="hasRole('ADMIN')">
-    <a class="btn btn-outline-secondary" th:href="@{/items/{id}/inbound(id=${item.id})}">
+<p class="page-links" sec:authorize="hasRole('ADMIN')" th:unless="${item.active}">
+    <a class="btn btn-primary" th:href="@{/items/{id}/inbound(id=${item.id})}">
         재고 입고
     </a>
 </p>
@@ -130,7 +128,7 @@
     <p>비활성화된 비품입니다.</p>
 </div>
 
-<p>
+<p class="page-links">
     <a class="btn btn-outline-secondary" th:href="@{/items}">비품 목록으로</a>
 
     <a class="btn btn-outline-secondary" th:href="@{/requests}">비품 요청 목록으로</a>

@@ -15,15 +15,18 @@
 <p class="page-description">등록된 비품과 현재 재고를 확인하세요.</p>
 <div class="page-content">
 
+<div class="page-toolbar">
 <p>
     <a class="btn btn-outline-secondary" th:href="@{/requests}">비품 요청 목록 보기</a>
 </p>
 
 <p sec:authorize="hasRole('ADMIN')">
-    <a class="btn btn-outline-secondary" th:href="@{/items/new}">
+    <a class="btn btn-primary" th:href="@{/items/new}">
         비품 등록
     </a>
 </p>
+
+</div>
 
 <div class="table-responsive"><table class="table table-hover align-middle mb-0">
     <thead class="table-light">
@@ -31,8 +34,8 @@
         <th>ID</th>
         <th>비품명</th>
         <th>카테고리</th>
-        <th>현재 재고</th>
-        <th>최소 재고</th>
+        <th class="numeric">현재 재고</th>
+        <th class="numeric">최소 재고</th>
         <th>재고 상태</th>
         <th>활성 상태</th>
     </tr>
@@ -52,15 +55,11 @@
         </a>
         </td>
         <td th:text="${item.category}">문구</td>
-        <td th:text="${item.currentStock}">100</td>
-        <td th:text="${item.minimumStock}">10</td>
-        <td th:text="${item.lowStock ? '⚠️ 재고 부족' : '정상'}">
-            정상
-        </td>
+        <td class="numeric" th:text="${item.currentStock}">100</td>
+        <td class="numeric" th:text="${item.minimumStock}">10</td>
+        <td><span class="status-badge" th:classappend="${item.lowStock ? 'status-warning' : 'status-success'}" th:text="${item.lowStock ? '재고 부족' : '정상'}">정상</span></td>
 
-        <td th:text="${item.active ? '활성' : '비활성'}">
-            활성
-        </td>
+        <td><span class="status-badge" th:classappend="${item.active ? 'status-success' : 'status-neutral'}" th:text="${item.active ? '활성' : '비활성'}">활성</span></td>
     </tr>
     </tbody>
 </table></div>

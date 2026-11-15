@@ -22,7 +22,7 @@
                th:name="${_csrf.parameterName}"
                th:value="${_csrf.token}">
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="name">비품명</label>
 
             <input class="form-control" type="text"
@@ -32,7 +32,7 @@
                    maxlength="100">
         </div>
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="description">설명</label>
 
             <textarea class="form-control" id="description"
@@ -40,7 +40,7 @@
                       rows="4"></textarea>
         </div>
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="category">카테고리</label>
 
             <input class="form-control" type="text"
@@ -49,7 +49,7 @@
                    maxlength="50">
         </div>
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="unitPrice">단가</label>
 
             <input class="form-control" type="number"
@@ -59,7 +59,7 @@
                    step="0.01">
         </div>
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="currentStock">현재 재고</label>
 
             <input class="form-control" type="number"
@@ -70,7 +70,7 @@
                    required>
         </div>
 
-        <div>
+        <div class="form-field">
             <label class="form-label fw-semibold" for="minimumStock">최소 재고</label>
 
             <input class="form-control" type="number"

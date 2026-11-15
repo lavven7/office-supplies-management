@@ -18,3 +18,37 @@ textarea {
 .page-container { max-width: 1140px; }
 .page-form { max-width: 960px; }
 .page-login { max-width: 480px; }
+
+body { line-height: 1.65; }
+.page-title { margin-bottom: .5rem; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; color: #18324b; }
+.page-description { margin-bottom: 2rem; color: #576575; }
+.page-content { padding: 2rem; background: #fff; border: 1px solid #dee2e6; border-radius: .75rem; }
+.page-content h2 { margin: 2rem 0 1rem; font-size: 1.375rem; font-weight: 700; }
+.form-field { margin-bottom: 1.25rem; }
+.form-control, .form-select { min-height: 44px; }
+.form-label { margin-bottom: .5rem; }
+.actions, .page-toolbar, .page-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.actions, .page-links { margin-top: 1.5rem; }
+.page-toolbar { justify-content: space-between; margin-bottom: 1.5rem; }
+.page-toolbar p, .page-toolbar form { margin: 0; }
+.account-summary { color: #576575; overflow-wrap: anywhere; }
+.table > :not(caption) > * > * { padding: .875rem 1rem; }
+.table thead th { color: #435264; font-weight: 600; white-space: nowrap; }
+.detail-table th { width: 9rem; background: #f8f9fa; color: #435264; white-space: nowrap; }
+.detail-table td { overflow-wrap: anywhere; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.status-badge { display: inline-block; padding: .2rem .65rem; border-radius: .375rem; font-size: .875rem; font-weight: 600; white-space: nowrap; color: #435264; background: #edf0f3; }
+.status-requested, .status-warning { color: #754900; background: #fff0c2; }
+.status-approved, .status-success { color: #14613b; background: #def3e7; }
+.status-rejected { color: #942d36; background: #fce5e7; }
+.status-canceled, .status-cancelled, .status-neutral { color: #495566; background: #edf0f3; }
+.approval-actions { margin-top: 2rem; }
+.alert p:last-child { margin-bottom: 0; }
+.btn:focus-visible, .form-control:focus-visible, .form-select:focus-visible, a:focus-visible { outline: 3px solid #0a58ca; outline-offset: 3px; }
+@media (max-width: 575.98px) {
+    .page-content { padding: 1.25rem 1rem; }
+    .page-description { margin-bottom: 1.5rem; }
+    .table > :not(caption) > * > * { padding: .75rem; }
+    .detail-table th { width: 7rem; }
+    .btn { min-height: 44px; }
+}
