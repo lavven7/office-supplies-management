@@ -25,6 +25,10 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 @Table(name = "item_requests")
 public class ItemRequest extends BaseTimeEntity {
 
+    @Version
+    @Column(nullable = false)
+    private long version;
+
     @Id
     @GeneratedValue(strategy = IDENTITY)
     private Long id;

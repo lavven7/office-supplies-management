@@ -12,6 +12,14 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @Controller
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(org.springframework.dao.OptimisticLockingFailureException.class)
+    public String handleConcurrentUpdate(Model model, HttpServletResponse response) {
+        response.setStatus(409);
+        model.addAttribute("errorCode", 409);
+        model.addAttribute("errorMessage", "다른 사용자가 먼저 처리했습니다. 새로고침 후 현재 상태를 확인해 주세요.");
+        return "error/business-error";
+    }
+
     @ExceptionHandler(BusinessException.class)
     public String handleBusinessException(BusinessException e, Model model, HttpServletResponse response) {
         ErrorCode errorCode = e.getErrorCode();

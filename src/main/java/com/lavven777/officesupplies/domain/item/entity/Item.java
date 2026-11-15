@@ -1,5 +1,7 @@
 package com.lavven777.officesupplies.domain.item.entity;
 
+import jakarta.persistence.Version;
+
 import com.lavven777.officesupplies.global.common.BaseTimeEntity;
 import com.lavven777.officesupplies.global.exception.InsufficientStockException;
 import com.lavven777.officesupplies.global.exception.InvalidQuantityException;
@@ -22,6 +24,10 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "items")
 public class Item extends BaseTimeEntity {
+
+    @Version
+    @Column(nullable = false)
+    private long version;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
