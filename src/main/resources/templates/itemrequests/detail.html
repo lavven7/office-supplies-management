@@ -9,7 +9,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link th:href="@{/css/app.css}" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
+<header th:replace="~{navigation :: header('requests')}"></header>
 <main class="container page-container py-4 py-md-5">
 
 <h1 class="page-title">비품 요청 상세</h1>

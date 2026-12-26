@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>오류 안내 | 비품 관리</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/app.css}" rel="stylesheet">
+</head>
+<body class="login-screen">
+<main class="container page-login py-4">
+    <div class="page-content">
+        <div class="brand">비품 관리</div>
+        <p class="status-badge" th:text="${status}"></p>
+        <h1 class="page-title" th:switch="${status}">
+            <span th:case="404">페이지를 찾을 수 없어요</span>
+            <span th:case="403">접근 권한이 필요해요</span>
+            <span th:case="*">요청을 처리할 수 없어요</span>
+        </h1>
+        <a class="btn btn-primary mt-3" th:href="@{/requests}">비품 요청 목록으로</a>
+    </div>
+</main>
+</body>
+</html>

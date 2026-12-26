@@ -9,25 +9,19 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link th:href="@{/css/app.css}" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
+<header th:replace="~{navigation :: header('items')}"></header>
 <main class="container page-container py-4 py-md-5">
-<h1 class="page-title">비품 목록</h1>
-<p class="page-description">등록된 비품과 현재 재고를 확인하세요.</p>
-<div class="page-content">
-
-<div class="page-toolbar">
-<p>
-    <a class="btn btn-outline-secondary" th:href="@{/requests}">비품 요청 목록 보기</a>
-</p>
-
-<p sec:authorize="hasRole('ADMIN')">
-    <a class="btn btn-primary" th:href="@{/items/new}">
-        비품 등록
-    </a>
-</p>
-
+<div class="list-heading">
+    <div>
+        <h1 class="page-title">비품 목록 <span class="count" th:text="${#lists.size(items)}"></span></h1>
+        <p class="page-description">비품명을 선택하면 재고 변경 이력을 볼 수 있어요.</p>
+    </div>
+    <div class="request-links">
+        <a class="btn btn-primary" sec:authorize="hasRole('ADMIN')" th:href="@{/items/new}">비품 등록</a>
+    </div>
 </div>
-
+<div class="page-content list-panel">
 <div class="table-responsive"><table class="table table-hover align-middle mb-0">
     <thead class="table-light">
     <tr>

@@ -10,13 +10,14 @@
     <link th:href="@{/css/app.css}" rel="stylesheet">
 </head>
 
-<body class="bg-light">
+<body>
+<header th:replace="~{navigation :: header('items')}"></header>
 
 <div class="container page-form py-4 py-md-5">
 
     <!-- 페이지 제목 -->
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">재고 입고</h2>
+        <h1 class="page-title">재고 입고</h1>
         <p class="text-secondary mb-0">
             비품의 현재 재고를 확인하고 입고 수량을 입력하세요.
         </p>

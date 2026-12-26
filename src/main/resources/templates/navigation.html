@@ -1,0 +1,19 @@
+<header class="site-header" th:fragment="header(section)"
+        xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <div class="container page-container header-inner">
+        <a class="brand" th:href="@{/requests}">비품 관리</a>
+        <nav aria-label="주 메뉴">
+            <a th:href="@{/requests}" th:attr="aria-current=${section == 'requests' ? 'page' : null}">비품 요청</a>
+            <a th:href="@{/items}" th:attr="aria-current=${section == 'items' ? 'page' : null}">비품 목록</a>
+        </nav>
+        <div class="identity">
+            <span sec:authentication="principal.user.name"></span>
+            <span class="role" sec:authorize="hasRole('ADMIN')">관리자</span>
+            <span class="role" sec:authorize="hasRole('USER')">사용자</span>
+            <small sec:authentication="principal.username"></small>
+        </div>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline-secondary" type="submit">로그아웃</button>
+        </form>
+    </div>
+</header>
